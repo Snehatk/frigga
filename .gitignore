@@ -1,0 +1,25 @@
+# Target repository clone (do not commit upstream source code)
+target-repo/
+
+# Python virtual environment and cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Excel temporary lock files
+~$*.xlsx
+
+# Log files outside evidence/logs/
+*.log
+!evidence/logs/
+!evidence/logs/**
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Note: Video recordings larger than 50 MB should be stored in Google Drive
+# and linked from the bug report or evidence README, because GitHub blocks files over 100 MB.

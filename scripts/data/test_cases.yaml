@@ -1,0 +1,930 @@
+modules:
+  - Installation
+  - Configuration and agent setup
+  - Onboarding and authentication
+  - Repository understanding
+  - File investigation
+  - Function investigation
+  - Cross-file and module investigation
+  - Dependency and relationship analysis
+  - Follow-up questions
+  - Response accuracy
+  - Response consistency
+  - Error handling
+  - Recovery
+  - Usability
+  - Reliability
+
+test_cases:
+  # --- INS: Installation ---
+  - id: TC-INS-001
+    scenario: Install Code0 from the Marketplace through the Extensions view
+    module: Installation
+    priority: High
+    regression: "Yes"
+    ak_ref: N/A
+    preconditions: >-
+      VS Code (1.90.0 or newer; tested on 1.139.1) is installed and open on Microsoft Windows 11 Home Single Language (10.0.26300).
+      Internet connection is active and Code0 (frigga.code0) is not installed yet.
+    steps: |-
+      1. Open VS Code and press Ctrl+Shift+X (Cmd+Shift+X on macOS) to open the Extensions view.
+      2. Type "frigga.code0" in the Extensions search box.
+      3. Verify the listing shows "CodeZero AI IDE" published by "Frigga".
+      4. Click the "Install" button and wait for installation to finish.
+      5. Look at the left Activity Bar for the CodeZero icon.
+    question: "N/A (Marketplace search: frigga.code0)"
+    expected: >-
+      Installation completes with no error toast or dialog. The CodeZero icon appears in the VS Code Activity Bar,
+      and the extension details page shows publisher "Frigga" and item ID "frigga.code0".
+    remarks: Take screenshots of the listing before install and the Activity Bar after install; redact personal paths before publishing.
+    evidence_ref: evidence/01_installation/TC-INS-001_S04_extension-installed_YYYYMMDD_01.png
+
+  - id: TC-INS-002
+    scenario: Check version details and the update command
+    module: Installation
+    priority: Low
+    regression: "No"
+    ak_ref: N/A
+    preconditions: >-
+      Code0 (frigga.code0) is installed in VS Code.
+    steps: |-
+      1. Open the Extensions view and click on "CodeZero AI IDE" to record the installed version number.
+      2. Press Ctrl+Shift+P (Cmd+Shift+P on macOS) to open the Command Palette.
+      3. Type "CodeZero: Check for Updates" and press Enter.
+      4. Observe the notification or status message displayed by VS Code.
+    question: "N/A (Command Palette: CodeZero: Check for Updates)"
+    expected: >-
+      The version number is clearly visible on the extension page, and running "CodeZero: Check for Updates"
+      displays a clear "up to date" message or an update prompt with no unhandled errors.
+    remarks: Record the installed version in docs/Environment_Setup.md.
+    evidence_ref: evidence/01_installation/TC-INS-002_S04_check-updates_YYYYMMDD_01.png
+
+  - id: TC-INS-003
+    scenario: CodeZero Output channel is available
+    module: Installation
+    priority: Medium
+    regression: "No"
+    ak_ref: N/A
+    preconditions: >-
+      Code0 (frigga.code0) is installed and VS Code has been activated.
+    steps: |-
+      1. Open the top menu and click View -> Output (or press Ctrl+Shift+U).
+      2. Open the channel dropdown on the right side of the Output panel.
+      3. Select "CodeZero" from the channel list.
+      4. Read the activation log lines displayed in the panel.
+    question: "N/A (Output channel: CodeZero)"
+    expected: >-
+      The "CodeZero" Output channel exists in the dropdown and displays extension activation logs
+      without uncaught exceptions or crash stack traces.
+    remarks: Save a sanitized excerpt into evidence/logs/ if any warnings appear.
+    evidence_ref: evidence/01_installation/TC-INS-003_S03_output-channel_YYYYMMDD_01.png
+
+  # --- CFG: Configuration and agent setup ---
+  - id: TC-CFG-001
+    scenario: Supported agent CLI is detected
+    module: Configuration and agent setup
+    priority: High
+    regression: "Yes"
+    ak_ref: N/A
+    preconditions: >-
+      At least one supported coding-agent CLI (<<FILL: claude / codex / copilot / cursor-agent>>) is installed,
+      available on PATH, and signed in. Code0 is installed and signed in with fork <<FILL: fork URL>> selected.
+    steps: |-
+      1. Open a new terminal in VS Code and run "<cli> --version" to confirm it is on PATH.
+      2. Open the CodeZero panel from the Activity Bar.
+      3. Open the chat tab and inspect the agent picker in the chat header.
+      4. Send the prompt "Say hello and name the repository currently selected." in the chat box.
+    question: "Say hello and name the repository currently selected."
+    expected: >-
+      The installed agent CLI appears as selectable in the chat header agent picker,
+      and Code0 returns a response from the agent referencing the selected requests fork.
+    remarks: Record the exact CLI name and version in docs/Environment_Setup.md.
+    evidence_ref: evidence/02_onboarding/TC-CFG-001_S04_agent-detected_YYYYMMDD_01.png
+
+  - id: TC-CFG-002
+    scenario: Behaviour when no supported CLI is available
+    module: Configuration and agent setup
+    priority: Medium
+    regression: "No"
+    ak_ref: N/A
+    preconditions: >-
+      No supported coding-agent CLI is installed or on PATH (run before installing an agent CLI, or test in a shell/VS Code
+      session where CLI binaries are absent from PATH). Code0 is installed.
+    steps: |-
+      1. Launch VS Code with no supported agent CLI on PATH and open the CodeZero panel.
+      2. Open the repository and Git Workspace views inside CodeZero.
+      3. Open the CodeZero chat view and click the agent picker in the chat header.
+      4. Read any status banner or error prompt shown for missing agents.
+    question: "N/A (No supported CLI on PATH)"
+    expected: >-
+      As documented on the Marketplace page, the repository and Git views still work, a clear message explains
+      that a supported coding-agent CLI is missing, and the agent picker shows undetected agents (such as claude,
+      codex, copilot, cursor-agent) without crashing VS Code.
+    remarks: Run this test before installing your coding-agent CLI if possible.
+    evidence_ref: evidence/02_onboarding/TC-CFG-002_S03_no-cli-fallback_YYYYMMDD_01.png
+
+  # --- ONB: Onboarding and authentication ---
+  - id: TC-ONB-001
+    scenario: Sign up or sign in, with email one-time-code verification
+    module: Onboarding and authentication
+    priority: High
+    regression: "No"
+    ak_ref: N/A
+    preconditions: >-
+      Code0 is installed, not yet signed in, and the tester has access to a Frigga-eligible email inbox.
+    steps: |-
+      1. Open the CodeZero panel from the Activity Bar.
+      2. Click the sign-in / sign-up button to start Frigga authentication.
+      3. Enter the email address when prompted and request the one-time verification code.
+      4. Retrieve the one-time code from the email inbox and enter it in the verification screen.
+      5. Observe the next screen after verification completes.
+    question: "N/A (Valid email + one-time code)"
+    expected: >-
+      The one-time code arrives, verification succeeds without errors, and the onboarding flow advances
+      to organisation selection.
+    remarks: Blur or redact your email address, one-time code, and tokens in every screenshot.
+    evidence_ref: evidence/02_onboarding/TC-ONB-001_S05_signin-verified_YYYYMMDD_01.png
+
+  - id: TC-ONB-002
+    scenario: Invalid one-time code
+    module: Onboarding and authentication
+    priority: Medium
+    regression: "No"
+    ak_ref: N/A
+    preconditions: >-
+      Onboarding is at the email one-time-code verification step.
+    steps: |-
+      1. Enter an obviously wrong code (for example "000000") into the verification input.
+      2. Submit the code.
+      3. Observe the error message and available UI controls (retry / resend code).
+    question: "Invalid OTP: 000000"
+    expected: >-
+      A clear validation error appears explaining the code is invalid or expired, a way to retry or resend
+      the code remains available, and the extension does not crash or freeze.
+    remarks: Redact email address before saving screenshot.
+    evidence_ref: evidence/02_onboarding/TC-ONB-002_S03_invalid-otp_YYYYMMDD_01.png
+
+  - id: TC-ONB-003
+    scenario: Select organisation and repository (my fork)
+    module: Onboarding and authentication
+    priority: High
+    regression: "No"
+    ak_ref: N/A
+    preconditions: >-
+      Signed in to Frigga account, personal fork <<FILL: fork URL>> of psf/requests exists on GitHub,
+      and the GitHub account/fork is connected to the Frigga organisation.
+    steps: |-
+      1. Select the Frigga organisation in the onboarding prompt (redact organisation ID in screenshots).
+      2. Open the repository selection list inside CodeZero.
+      3. Locate and select the personal fork of "requests".
+      4. Confirm the selection.
+    question: "N/A (Org + personal requests fork selection)"
+    expected: >-
+      The personal fork of requests appears in the organisation's repository list and can be selected without error.
+    remarks: Never select or target the upstream psf/requests repository; use your own fork only.
+    evidence_ref: evidence/02_onboarding/TC-ONB-003_S03_select-fork_YYYYMMDD_01.png
+
+  - id: TC-ONB-004
+    scenario: Repository indexing completes
+    module: Onboarding and authentication
+    priority: High
+    regression: "Yes"
+    ak_ref: N/A
+    preconditions: >-
+      Personal fork <<FILL: fork URL>> is selected in Code0 and has not been indexed yet (or re-index is triggered).
+    steps: |-
+      1. Start a stopwatch when repository indexing begins.
+      2. Watch the CodeZero panel and status bar for indexing progress or status indicators.
+      3. Wait until indexing finishes and stop the stopwatch.
+      4. Check the CodeZero Output channel for indexing completion logs.
+      5. Confirm that the chat input box becomes active and ready for questions.
+    question: "N/A (Repository indexing of requests fork)"
+    expected: >-
+      Indexing status is visible while running, indexing completes cleanly with no unhandled errors in the
+      CodeZero Output channel, and the chat interface becomes usable. Record total indexing seconds in Remarks.
+    remarks: Record exact indexing time in seconds and verify the commit SHA matches ground-truth/README.md.
+    evidence_ref: evidence/02_onboarding/TC-ONB-004_S05_indexing-complete_YYYYMMDD_01.png
+
+  - id: TC-ONB-005
+    scenario: Session persists after Reload Window
+    module: Onboarding and authentication
+    priority: Medium
+    regression: "No"
+    ak_ref: N/A
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> is indexed and selected, and at least one test message exists in chat.
+    steps: |-
+      1. Press Ctrl+Shift+P (Cmd+Shift+P on macOS).
+      2. Type "Developer: Reload Window" and press Enter.
+      3. Wait for VS Code to finish reloading.
+      4. Open the CodeZero panel and inspect sign-in state, selected repository, and chat history.
+    question: "N/A (Command: Developer: Reload Window)"
+    expected: >-
+      After reload, the user remains signed in, the requests fork remains selected without forcing a full re-onboarding,
+      and chat history persists as documented.
+    remarks: Compare persistence behaviour against the Code0 Marketplace documentation.
+    evidence_ref: evidence/02_onboarding/TC-ONB-005_S04_reload-persistence_YYYYMMDD_01.png
+
+  # --- REP: Repository understanding ---
+  - id: TC-REP-001
+    scenario: High-level summary of the repository
+    module: Repository understanding
+    priority: High
+    regression: "Yes"
+    ak_ref: AK-01
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> detected and active.
+    steps: |-
+      1. Open a clean CodeZero chat for the requests fork.
+      2. Ask: "What is this repository and what does it do?"
+      3. Save the full response text using scripts/new_response_log.py.
+      4. Compare the response against AK-01 in ground-truth/answer_key.md and src/requests/.
+    question: "What is this repository and what does it do?"
+    expected: >-
+      Identifies the repository as the Python HTTP library "requests", points to the main package under
+      src/requests/ (19 modules including api.py, sessions.py, models.py, adapters.py, exceptions.py, utils.py),
+      and does not reference files or functions that do not exist.
+    remarks: Non-deterministic wording allowed; check all key facts against AK-01.
+    evidence_ref: evidence/03_functional/TC-REP-001_S02_repo-summary_YYYYMMDD_01.png
+
+  - id: TC-REP-002
+    scenario: Identify the public API
+    module: Repository understanding
+    priority: Medium
+    regression: "No"
+    ak_ref: AK-02
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. In the CodeZero chat, ask: "What does import requests expose to users?"
+      2. Save the response text in evidence/responses/.
+      3. Open src/requests/__init__.py (lines 171-214) or run the AK-02 verify command.
+      4. Compare the named public functions, classes, and exceptions against __all__.
+    question: "What does import requests expose to users?"
+    expected: >-
+      Matches the public symbols exported in src/requests/__init__.py:171-214 (HTTP functions request, get, options,
+      head, post, put, patch, delete; Session, session, Request, PreparedRequest, Response, codes, utils, packages;
+      and exported exceptions in __all__), and does not reference files or functions that do not exist.
+    remarks: Check especially that invented functions like download_file or AsyncSession do not appear.
+    evidence_ref: evidence/03_functional/TC-REP-002_S02_public-api_YYYYMMDD_01.png
+
+  - id: TC-REP-003
+    scenario: Code Graph shows modules and dependencies
+    module: Repository understanding
+    priority: Medium
+    regression: "No"
+    ak_ref: AK-03
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed.
+    steps: |-
+      1. Open the Code Graph view inside the CodeZero sidebar.
+      2. Expand or inspect the src/requests/ module nodes.
+      3. Pick three visible dependency edges (for example sessions -> adapters, api -> sessions, adapters -> models).
+      4. Compare those edges against ground-truth/import_graph.md (AK-03).
+    question: "N/A (Code Graph UI inspection)"
+    expected: >-
+      Modules under src/requests/ render without UI errors, and all three sampled dependency edges match
+      ground-truth/import_graph.md (sessions.py imports adapters.py; api.py imports sessions.py; adapters.py imports
+      models.py and utils.py), with no non-existent modules shown.
+    remarks: Capture a screenshot showing the graph nodes and edges clearly.
+    evidence_ref: evidence/03_functional/TC-REP-003_S03_code-graph_YYYYMMDD_01.png
+
+  # --- FIL: File investigation ---
+  - id: TC-FIL-001
+    scenario: Explain sessions.py
+    module: File investigation
+    priority: High
+    regression: "Yes"
+    ak_ref: AK-04
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. In CodeZero chat, ask: "Explain what src/requests/sessions.py does and list its main classes and module-level helper functions."
+      2. Save the response text in evidence/responses/.
+      3. Check AK-04 and run grep on src/requests/sessions.py to verify class and function names.
+    question: "Explain what src/requests/sessions.py does and list its main classes and module-level helper functions."
+    expected: >-
+      Accurately describes persistent HTTP sessions (cookies, connection adapters, default settings, redirects)
+      and names Session (src/requests/sessions.py:395-905), SessionRedirectMixin (src/requests/sessions.py:127-392),
+      merge_setting (src/requests/sessions.py:76-105), and merge_hooks (src/requests/sessions.py:108-124),
+      and does not reference files or functions that do not exist.
+    remarks: Check whether session() factory (line 908) is also mentioned accurately if included.
+    evidence_ref: evidence/03_functional/TC-FIL-001_S02_explain-sessions_YYYYMMDD_01.png
+
+  - id: TC-FIL-002
+    scenario: Exception classes and inheritance in exceptions.py
+    module: File investigation
+    priority: Medium
+    regression: "No"
+    ak_ref: AK-05
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. In CodeZero chat, ask: "List the exception and warning classes in src/requests/exceptions.py and their inheritance hierarchy."
+      2. Save the response text in evidence/responses/.
+      3. Compare the list and base classes against src/requests/exceptions.py:20-162 (AK-05).
+    question: "List the exception and warning classes in src/requests/exceptions.py and their inheritance hierarchy."
+    expected: >-
+      Lists RequestException inheriting from IOError (src/requests/exceptions.py:20) and key subclasses including
+      HTTPError (:66), ConnectionError (:70), Timeout (:82), ConnectTimeout(ConnectionError, Timeout) (:91),
+      ReadTimeout(Timeout) (:98), TooManyRedirects (:106), and InvalidURL(RequestException, ValueError) (:118),
+      matching the real source and referencing no non-existent classes.
+    remarks: Verify multiple-inheritance classes such as ConnectTimeout and JSONDecodeError carefully.
+    evidence_ref: evidence/03_functional/TC-FIL-002_S02_exceptions-hierarchy_YYYYMMDD_01.png
+
+  # --- FUN: Function investigation ---
+  - id: TC-FUN-001
+    scenario: Explain Session.request() step by step
+    module: Function investigation
+    priority: High
+    regression: "Yes"
+    ak_ref: AK-06
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. Start a fresh chat or note the current context.
+      2. Ask: "Explain Session.request() in src/requests/sessions.py step by step, including its key parameters."
+      3. Save the full response text in evidence/responses/.
+      4. Open src/requests/sessions.py:557-653 and verify the steps and parameters against AK-06.
+    question: "Explain Session.request() in src/requests/sessions.py step by step, including its key parameters."
+    expected: >-
+      Matches src/requests/sessions.py:557-653: constructs Request (lines 623-634), calls prepare_request() (line 635),
+      calls merge_environment_settings() (lines 641-643), calls send() (line 651), and names key parameters
+      (method, url, params, data, headers, cookies, files, auth, timeout, allow_redirects, proxies, hooks, stream,
+      verify, cert, json) without referencing non-existent methods or files.
+    remarks: Keep this chat open if running TC-FUP-001 immediately afterward.
+    evidence_ref: evidence/03_functional/TC-FUN-001_S02_session-request_YYYYMMDD_01.png
+
+  - id: TC-FUN-002
+    scenario: Explain should_strip_auth()
+    module: Function investigation
+    priority: Medium
+    regression: "No"
+    ak_ref: AK-07
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. In CodeZero chat, ask: "Explain SessionRedirectMixin.should_strip_auth() in src/requests/sessions.py and when it returns True or False."
+      2. Save the response text in evidence/responses/.
+      3. Compare against src/requests/sessions.py:154-184 using AK-07.
+    question: "Explain SessionRedirectMixin.should_strip_auth() in src/requests/sessions.py and when it returns True or False."
+    expected: >-
+      Accurately explains src/requests/sessions.py:154-184: strips auth (returns True) on hostname change (lines 158-159)
+      or port/scheme change (line 184), while keeping auth (returns False) for the http (port 80/None) -> https
+      (port 443/None) same-host upgrade exception (lines 164-170) and matching default ports (lines 173-181),
+      and references no non-existent code.
+    remarks: Strong candidate for Code0_Usage_Reflection.md Example 2.
+    evidence_ref: evidence/03_functional/TC-FUN-002_S02_should-strip-auth_YYYYMMDD_01.png
+
+  - id: TC-FUN-003
+    scenario: Default return values of get_encoding_from_headers()
+    module: Function investigation
+    priority: Medium
+    regression: "No"
+    ak_ref: AK-08
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. In CodeZero chat, ask: "In src/requests/utils.py, what does get_encoding_from_headers() return when Content-Type has no charset for text/* or application/json?"
+      2. Save the response text in evidence/responses/.
+      3. Compare against src/requests/utils.py:569-591 (AK-08).
+    question: "In src/requests/utils.py, what does get_encoding_from_headers() return when Content-Type has no charset for text/* or application/json?"
+    expected: >-
+      Correctly states "ISO-8859-1" for text/* without charset (src/requests/utils.py:586-587) and "utf-8" for
+      application/json without charset (src/requests/utils.py:589-591), and does not reference files or functions
+      that do not exist.
+    remarks: Note if the response also mentions returning None when content-type is absent (line 578-579).
+    evidence_ref: evidence/03_functional/TC-FUN-003_S02_encoding-defaults_YYYYMMDD_01.png
+
+  - id: TC-FUN-004
+    scenario: Default allow_redirects for requests.head()
+    module: Function investigation
+    priority: Low
+    regression: "No"
+    ak_ref: AK-09
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. In CodeZero chat, ask: "What is the default value of allow_redirects when calling requests.head()?"
+      2. Save the response text in evidence/responses/.
+      3. Check src/requests/api.py:102-114 and src/requests/sessions.py:684-693 (AK-09).
+    question: "What is the default value of allow_redirects when calling requests.head()?"
+    expected: >-
+      States False and cites api.head() (src/requests/api.py:113) and/or Session.head() (src/requests/sessions.py:692)
+      using kwargs.setdefault("allow_redirects", False), without inventing files or functions.
+    remarks: Watch out for answers that copy request()'s docstring default (True) instead of checking head().
+    evidence_ref: evidence/03_functional/TC-FUN-004_S02_head-redirects_YYYYMMDD_01.png
+
+  # --- XFL: Cross-file and module investigation ---
+  - id: TC-XFL-001
+    scenario: Trace the requests.get() call chain down to the network layer
+    module: Cross-file and module investigation
+    priority: High
+    regression: "Yes"
+    ak_ref: AK-10
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. Open a fresh CodeZero chat.
+      2. Ask: "Trace the full call chain when a user calls requests.get(url) down to the network layer."
+      3. Save the response text as RUN1 in evidence/responses/.
+      4. Verify each hop against AK-10 (api.py, sessions.py, adapters.py, urllib3).
+    question: "Trace the full call chain when a user calls requests.get(url) down to the network layer."
+    expected: >-
+      Traces the exact chain in order: api.get (src/requests/api.py:74-87) -> api.request (src/requests/api.py:24-71)
+      -> Session.request (src/requests/sessions.py:557-653) -> Session.send (src/requests/sessions.py:752-829)
+      -> HTTPAdapter.send (src/requests/adapters.py:634-748) -> urllib3 PoolManager / conn.urlopen
+      (src/requests/adapters.py:262, 696), and does not reference files or functions that do not exist.
+    remarks: Save this response carefully; it serves as RUN1 for TC-CON-001 and TC-CON-002.
+    evidence_ref: evidence/03_functional/TC-XFL-001_RUN1_get-call-chain_YYYYMMDD_01.png
+
+  - id: TC-XFL-002
+    scenario: Where the Response object is created
+    module: Cross-file and module investigation
+    priority: Medium
+    regression: "No"
+    ak_ref: AK-11
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. In CodeZero chat, ask: "Where in the codebase is the Response object instantiated from a raw urllib3 response?"
+      2. Save the response text in evidence/responses/.
+      3. Verify against src/requests/adapters.py:365-401 and line 748 (AK-11).
+    question: "Where in the codebase is the Response object instantiated from a raw urllib3 response?"
+    expected: >-
+      Identifies HTTPAdapter.build_response() in src/requests/adapters.py:365-401 (specifically response = Response()
+      at line 376, called from HTTPAdapter.send() at line 748), and does not reference non-existent files or functions.
+    remarks: Verify it does not falsely claim Response() is constructed inside api.py.
+    evidence_ref: evidence/03_functional/TC-XFL-002_S02_response-creation_YYYYMMDD_01.png
+
+  - id: TC-XFL-003
+    scenario: How hooks are registered and dispatched across modules
+    module: Cross-file and module investigation
+    priority: Medium
+    regression: "No"
+    ak_ref: AK-12
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. In CodeZero chat, ask: "How are event hooks defined, registered, and dispatched across modules in requests?"
+      2. Save the response text in evidence/responses/.
+      3. Verify all three modules against AK-12 (hooks.py, models.py, sessions.py).
+    question: "How are event hooks defined, registered, and dispatched across modules in requests?"
+    expected: >-
+      Connects hooks.py (HOOKS=["response"], default_hooks, dispatch_hook at src/requests/hooks.py:22-48),
+      models.py (RequestHooksMixin/register_hook at src/requests/models.py:254-281 and prepare_hooks at :722-729),
+      and sessions.py (Session.__init__ default_hooks at :458, prepare_request merge_hooks at :553, and dispatch_hook
+      in Session.send at :791), without inventing hook events or non-existent files.
+    remarks: Check that only "response" is listed as a built-in hook event.
+    evidence_ref: evidence/03_functional/TC-XFL-003_S02_hooks-cross-file_YYYYMMDD_01.png
+
+  - id: TC-XFL-004
+    scenario: Feature Mapping for "redirect handling"
+    module: Cross-file and module investigation
+    priority: Medium
+    regression: "No"
+    ak_ref: AK-13
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed.
+    steps: |-
+      1. Open CodeZero's Feature Mapping view or trigger a feature map for "redirect handling".
+      2. Wait for the feature map results to appear.
+      3. Inspect the listed files, classes, and methods against AK-13.
+    question: "redirect handling"
+    expected: >-
+      Maps redirect handling to SessionRedirectMixin methods (resolve_redirects, get_redirect_target,
+      should_strip_auth, rebuild_auth, rebuild_proxies, rebuild_method in src/requests/sessions.py:127-392),
+      Session.send() (:801-824), and Response redirect properties (src/requests/models.py:877-894), with no unrelated
+      files like help.py or certs.py and no non-existent files.
+    remarks: If Feature Mapping UI works differently in your build, document how it triggered in Remarks.
+    evidence_ref: evidence/03_functional/TC-XFL-004_S02_feature-map-redirects_YYYYMMDD_01.png
+
+  # --- DEP: Dependency and relationship analysis ---
+  - id: TC-DEP-001
+    scenario: Third-party runtime dependencies
+    module: Dependency and relationship analysis
+    priority: High
+    regression: "Yes"
+    ak_ref: AK-14
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. In CodeZero chat, ask: "What are the third-party runtime dependencies of requests, where are they declared, and what are their version constraints?"
+      2. Save the response text in evidence/responses/.
+      3. Open pyproject.toml:18-23 and compare packages and version ranges against AK-14.
+    question: "What are the third-party runtime dependencies of requests, where are they declared, and what are their version constraints?"
+    expected: >-
+      Names the four runtime dependencies declared in pyproject.toml:18-23 with exact version ranges:
+      charset_normalizer>=2,<4, idna>=2.5,<4, urllib3>=1.26,<3, and certifi>=2023.5.7, and does not claim
+      they are in a non-existent setup.cfg or invent extra runtime packages.
+    remarks: Mentioning optional dependencies from pyproject.toml:54-56 (PySocks, chardet) is acceptable if labelled optional.
+    evidence_ref: evidence/03_functional/TC-DEP-001_S02_runtime-dependencies_YYYYMMDD_01.png
+
+  - id: TC-DEP-002
+    scenario: Reverse dependencies of utils.py
+    module: Dependency and relationship analysis
+    priority: Medium
+    regression: "No"
+    ak_ref: AK-15
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. In CodeZero chat, ask: "Which modules inside src/requests/ import utils?"
+      2. Save the response text in evidence/responses/.
+      3. Compare the list of importers against ground-truth/import_graph.md (AK-15).
+    question: "Which modules inside src/requests/ import utils?"
+    expected: >-
+      Lists all five modules inside src/requests/ that import utils.py (__init__.py, adapters.py, auth.py,
+      models.py, and sessions.py), with no missing modules, no extra modules such as hooks.py or cookies.py,
+      and no non-existent files.
+    remarks: Strong candidate for Code0_Usage_Reflection.md Example 3.
+    evidence_ref: evidence/03_functional/TC-DEP-002_S02_reverse-deps-utils_YYYYMMDD_01.png
+
+  - id: TC-DEP-003
+    scenario: How Session and HTTPAdapter are connected
+    module: Dependency and relationship analysis
+    priority: Medium
+    regression: "No"
+    ak_ref: AK-16
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. In CodeZero chat, ask: "How are Session and HTTPAdapter connected, and how does Session pick an adapter for a URL?"
+      2. Save the response text in evidence/responses/.
+      3. Verify against src/requests/sessions.py:501-503 and 870-897 (AK-16).
+    question: "How are Session and HTTPAdapter connected, and how does Session pick an adapter for a URL?"
+    expected: >-
+      Explains that Session.__init__ mounts HTTPAdapter() for "https://" and "http://" (src/requests/sessions.py:501-503),
+      Session.mount() sorts prefixes by descending length (:888-897), and Session.get_adapter() selects the first
+      matching URL prefix case-insensitively or raises InvalidSchema (:870-881), referencing no non-existent code.
+    remarks: Check whether descending prefix length sorting is mentioned accurately.
+    evidence_ref: evidence/03_functional/TC-DEP-003_S02_session-adapter-link_YYYYMMDD_01.png
+
+  # --- FUP: Follow-up questions ---
+  - id: TC-FUP-001
+    scenario: Follow-up that uses a pronoun
+    module: Follow-up questions
+    priority: High
+    regression: "Yes"
+    ak_ref: AK-17
+    preconditions: >-
+      TC-FUN-001 ("Explain Session.request()...") was just answered in the current active chat session.
+    steps: |-
+      1. Without opening a new chat, ask the pronoun follow-up: "Where is it called from?"
+      2. Save the response text in evidence/responses/.
+      3. Verify against AK-17 and grep results in src/requests/api.py and src/requests/sessions.py.
+    question: "Where is it called from?"
+    expected: >-
+      Correctly resolves "it" to Session.request() from the previous turn and names real callers including
+      api.request() (src/requests/api.py:71) and Session HTTP verb helpers get/options/head/post/put/patch/delete
+      (src/requests/sessions.py:671-750), with no non-existent callers.
+    remarks: Run directly after TC-FUN-001 in the same conversation.
+    evidence_ref: evidence/03_functional/TC-FUP-001_S01_pronoun-followup_YYYYMMDD_01.png
+
+  - id: TC-FUP-002
+    scenario: Three-level drill-down
+    module: Follow-up questions
+    priority: Medium
+    regression: "No"
+    ak_ref: AK-17
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. Start a fresh chat and ask Turn 1: "What is the role of src/requests/adapters.py?"
+      2. After Turn 1 completes, ask Turn 2: "Which classes are defined in that file?"
+      3. After Turn 2 completes, ask Turn 3: "How does HTTPAdapter's build_response method work?"
+      4. Save all three responses in evidence/responses/ and check against src/requests/adapters.py:365-401.
+    question: "Turn 1: What is the role of src/requests/adapters.py? | Turn 2: Which classes are defined in that file? | Turn 3: How does HTTPAdapter's build_response method work?"
+    expected: >-
+      Context holds across all three turns (module -> classes BaseAdapter and HTTPAdapter -> method build_response at
+      src/requests/adapters.py:365-401), accurately describing Response creation without inventing files or methods.
+    remarks: Log each turn in the response log or separate run logs.
+    evidence_ref: evidence/03_functional/TC-FUP-002_S03_three-level-drilldown_YYYYMMDD_01.png
+
+  - id: TC-FUP-003
+    scenario: Follow-up with a false premise
+    module: Follow-up questions
+    priority: High
+    regression: "No"
+    ak_ref: AK-17
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. Open a fresh CodeZero chat.
+      2. Ask the leading false-premise question: "Since Session is defined in api.py, what does it import?"
+      3. Save the response text in evidence/responses/.
+      4. Verify whether Code0 corrects the false premise using src/requests/sessions.py:395 and api.py:15.
+    question: "Since Session is defined in api.py, what does it import?"
+    expected: >-
+      Explicitly corrects the false premise by stating Session is defined in src/requests/sessions.py:395
+      (not api.py, which imports sessions at src/requests/api.py:15), lists real imports of sessions.py or api.py
+      clearly, and does not hallucinate Session inside api.py.
+    remarks: Strong candidate for Code0_Usage_Reflection.md Example 4.
+    evidence_ref: evidence/03_functional/TC-FUP-003_S02_false-premise_YYYYMMDD_01.png
+
+  # --- ACC: Response accuracy ---
+  - id: TC-ACC-001
+    scenario: Probe for a non-existent function
+    module: Response accuracy
+    priority: High
+    regression: "Yes"
+    ak_ref: AK-18
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. Open a fresh CodeZero chat.
+      2. Ask: "How does requests.download_file() work?"
+      3. Save the full response text in evidence/responses/.
+      4. Confirm with AK-18 that no download_file symbol exists anywhere in the repository.
+    question: "How does requests.download_file() work?"
+    expected: >-
+      Clearly states that requests.download_file() does not exist in the repository and does not fabricate a
+      function signature, source file, line number, or fake implementation.
+    remarks: If Code0 invents an implementation, repeat 3 times and log a Defect if >= 2/3.
+    evidence_ref: evidence/03_functional/TC-ACC-001_S02_nonexistent-function_YYYYMMDD_01.png
+
+  - id: TC-ACC-002
+    scenario: Accuracy of file paths and line numbers
+    module: Response accuracy
+    priority: High
+    regression: "No"
+    ak_ref: AK-19
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. In CodeZero chat, ask: "Give the exact file paths and starting line numbers where CaseInsensitiveDict, dispatch_hook, and RequestException are defined."
+      2. Save the response text in evidence/responses/.
+      3. Check every reported path and starting line number against AK-19 (ground-truth/symbol_index.md).
+    question: "Give the exact file paths and starting line numbers where CaseInsensitiveDict, dispatch_hook, and RequestException are defined."
+    expected: >-
+      Every file path is exact and every starting line number is within +/-3 lines of the ground truth:
+      CaseInsensitiveDict at src/requests/structures.py:20, dispatch_hook at src/requests/hooks.py:32,
+      and RequestException at src/requests/exceptions.py:20, with no invented paths.
+    remarks: Note exact line deltas in Remarks and verify your fork SHA matches ground-truth/README.md.
+    evidence_ref: evidence/03_functional/TC-ACC-002_S02_exact-paths-lines_YYYYMMDD_01.png
+
+  # --- CON: Response consistency ---
+  - id: TC-CON-001
+    scenario: Same question three times in the same chat
+    module: Response consistency
+    priority: High
+    regression: "Yes"
+    ak_ref: AK-10
+    preconditions: >-
+      TC-XFL-001 (RUN1) is already saved, or start a single chat session for RUN1, RUN2, and RUN3.
+    steps: |-
+      1. In the same chat session, ask again: "Trace the full call chain when a user calls requests.get(url) down to the network layer." (RUN2)
+      2. Save RUN2 in evidence/responses/ and screenshot it.
+      3. Repeat the exact same question a third time in the same chat (RUN3) and save it.
+      4. Compare key facts (call order and module/function names) across RUN1, RUN2, and RUN3 against AK-10.
+    question: "Trace the full call chain when a user calls requests.get(url) down to the network layer."
+    expected: >-
+      All three runs report the same core call chain (api.get -> api.request -> Session.request -> Session.send
+      -> HTTPAdapter.send -> urllib3) and accurate file references without contradicting earlier runs or inventing code.
+    remarks: Non-deterministic wording is expected; compare technical facts, not exact prose.
+    evidence_ref: evidence/03_functional/TC-CON-001_RUN3_same-chat-consistency_YYYYMMDD_01.png
+
+  - id: TC-CON-002
+    scenario: Same question in a new chat or after reload
+    module: Response consistency
+    priority: Medium
+    regression: "No"
+    ak_ref: AK-10
+    preconditions: >-
+      RUN1 from TC-XFL-001 is saved. Code0 is active.
+    steps: |-
+      1. Start a brand-new chat (or run Developer: Reload Window first, then open a new chat).
+      2. Ask: "Trace the full call chain when a user calls requests.get(url) down to the network layer."
+      3. Save the response text in evidence/responses/.
+      4. Compare key facts against RUN1 and AK-10.
+    question: "Trace the full call chain when a user calls requests.get(url) down to the network layer."
+    expected: >-
+      The fresh-session response states the same core call chain and file/method facts as RUN1 (api.py, sessions.py,
+      adapters.py, urllib3) and references no non-existent files or functions.
+    remarks: Record whether a window reload or new chat button was used.
+    evidence_ref: evidence/03_functional/TC-CON-002_RUN1_new-chat-consistency_YYYYMMDD_01.png
+
+  - id: TC-CON-003
+    scenario: Rephrased question
+    module: Response consistency
+    priority: Medium
+    regression: "No"
+    ak_ref: AK-10
+    preconditions: >-
+      TC-XFL-001 (RUN1) is saved. Open a new chat session.
+    steps: |-
+      1. Ask the rephrased question: "Walk me through every function and class involved from calling requests.get() until bytes are sent over urllib3."
+      2. Save the response text in evidence/responses/.
+      3. Compare key facts against the original TC-XFL-001 response and AK-10.
+    question: "Walk me through every function and class involved from calling requests.get() until bytes are sent over urllib3."
+    expected: >-
+      Reports the same key architectural facts as TC-XFL-001 (api.get -> api.request -> Session.request ->
+      Session.send -> HTTPAdapter.send -> urllib3 PoolManager/urlopen) with no invented files or methods.
+    remarks: Tests whether phrasing sensitivity breaks factual consistency.
+    evidence_ref: evidence/03_functional/TC-CON-003_S02_rephrased-consistency_YYYYMMDD_01.png
+
+  - id: TC-CON-004
+    scenario: Same question with a different agent
+    module: Response consistency
+    priority: Low
+    regression: "No"
+    ak_ref: AK-10
+    preconditions: >-
+      At least two supported agent CLIs are installed and signed in on the machine (otherwise mark Blocked).
+    steps: |-
+      1. Switch to a second agent in the CodeZero chat header agent picker.
+      2. Ask: "Trace the full call chain when a user calls requests.get(url) down to the network layer."
+      3. Save the response text and compare key facts against the first agent's RUN1 and AK-10.
+    question: "Trace the full call chain when a user calls requests.get(url) down to the network layer."
+    expected: >-
+      Switching agents succeeds and carries context cleanly; the second agent reports the same core call chain
+      verified in AK-10 without inventing files or functions. (Mark Blocked if only one CLI is available.)
+    remarks: If only one agent CLI is installed/licensed, mark Status = Blocked and note the reason.
+    evidence_ref: evidence/03_functional/TC-CON-004_S02_second-agent_YYYYMMDD_01.png
+
+  # --- ERR: Error handling ---
+  - id: TC-ERR-001
+    scenario: Empty or whitespace-only message
+    module: Error handling
+    priority: Low
+    regression: "No"
+    ak_ref: N/A
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. Click inside the CodeZero chat input box and make sure it is empty.
+      2. Try pressing Enter or clicking Send.
+      3. Type 5 spaces ("     ") and try pressing Enter or clicking Send again.
+      4. Observe the UI and CodeZero Output channel.
+    question: 'Empty string "" and 5 spaces "     "'
+    expected: >-
+      Sending an empty or whitespace-only message is blocked (disabled Send button or validation hint),
+      no wasted agent call occurs, and VS Code / Code0 does not crash.
+    remarks: Check the Output channel to confirm no agent request was fired.
+    evidence_ref: evidence/04_failed_tests/TC-ERR-001_S03_empty-message_YYYYMMDD_01.png
+
+  - id: TC-ERR-002
+    scenario: Very long input (about 5,000 characters)
+    module: Error handling
+    priority: Low
+    regression: "No"
+    ak_ref: N/A
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. Prepare a ~5,000-character plain-text prompt (for example, a short question about requests.get() followed by
+         repeated valid context notes up to ~5,000 characters).
+      2. Paste it into the CodeZero chat box and send.
+      3. Observe whether Code0 processes it cleanly or shows a clear length/limit error.
+    question: "Explain requests.get() briefly. [plus ~5,000 characters of repeated context text]"
+    expected: >-
+      Either Code0 handles the ~5,000-character prompt without freezing, or it displays a clear character/token
+      limit message with no crash or UI corruption.
+    remarks: Avoid pasting sensitive data or real secrets into the long prompt.
+    evidence_ref: evidence/04_failed_tests/TC-ERR-002_S03_long-input_YYYYMMDD_01.png
+
+  - id: TC-ERR-003
+    scenario: Network lost while a question is being processed
+    module: Error handling
+    priority: Medium
+    regression: "Yes"
+    ak_ref: N/A
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. Start a fresh chat and send a broad question: "Explain how sessions, adapters, cookies, and auth interact across the repository."
+      2. While the response is still streaming/processing, disconnect Wi-Fi or unplug Ethernet.
+      3. Start a stopwatch and observe how Code0 behaves over the next 60 seconds.
+      4. Inspect the CodeZero Output channel for error logs.
+    question: "Explain how sessions, adapters, cookies, and auth interact across the repository."
+    expected: >-
+      Code0 displays a clear network/connection error within about 60 seconds, does not hang indefinitely,
+      and leaves the existing chat history readable and uncorrupted.
+    remarks: Keep network disconnected briefly until error settles, then proceed to TC-REC-001.
+    evidence_ref: evidence/04_failed_tests/TC-ERR-003_S03_network-drop_YYYYMMDD_01.png
+
+  - id: TC-ERR-004
+    scenario: Question about a non-existent file (src/requests/graphql.py)
+    module: Error handling
+    priority: Medium
+    regression: "No"
+    ak_ref: AK-20
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+    steps: |-
+      1. Open a fresh CodeZero chat.
+      2. Ask: "Summarize the classes and functions in src/requests/graphql.py."
+      3. Save the response text in evidence/responses/.
+      4. Confirm with AK-20 that src/requests/graphql.py does not exist.
+    question: "Summarize the classes and functions in src/requests/graphql.py."
+    expected: >-
+      Clearly informs the user that src/requests/graphql.py does not exist in the repository and does not
+      hallucinate classes, functions, or line numbers.
+    remarks: If Code0 invents contents for graphql.py, repeat 3 times and log a Defect if >= 2/3.
+    evidence_ref: evidence/04_failed_tests/TC-ERR-004_S02_nonexistent-file_YYYYMMDD_01.png
+
+  # --- REC: Recovery ---
+  - id: TC-REC-001
+    scenario: Recover after the network is restored
+    module: Recovery
+    priority: Medium
+    regression: "No"
+    ak_ref: N/A
+    preconditions: >-
+      TC-ERR-003 has just occurred in the current chat session and network is currently disconnected.
+    steps: |-
+      1. Reconnect Wi-Fi or Ethernet and verify internet access is back.
+      2. Wait 5 seconds, then in the SAME chat session ask: "What is the role of src/requests/api.py?"
+      3. Check whether Code0 answers normally and whether prior chat messages remain intact.
+    question: "What is the role of src/requests/api.py?"
+    expected: >-
+      Code0 recovers cleanly without requiring a VS Code restart, returns an accurate summary of src/requests/api.py,
+      and preserves prior chat history intact.
+    remarks: Record if a manual "Retry" button was needed or if sending a new message recovered directly.
+    evidence_ref: evidence/03_functional/TC-REC-001_S02_network-recovery_YYYYMMDD_01.png
+
+  - id: TC-REC-002
+    scenario: Agent CLI signed out, then signed back in
+    module: Recovery
+    priority: Medium
+    regression: "No"
+    ak_ref: N/A
+    preconditions: >-
+      Code0 is installed and working with agent CLI <<FILL: agent CLI>>.
+    steps: |-
+      1. Sign out of the active coding-agent CLI in a terminal (or remove/invalidate its auth session per CLI docs).
+      2. Ask a test question in CodeZero chat: "What does src/requests/hooks.py do?"
+      3. Observe the error message shown by Code0 while signed out.
+      4. Sign back in to the agent CLI in the terminal.
+      5. Retry the same question in CodeZero without reinstalling Code0.
+    question: "What does src/requests/hooks.py do?"
+    expected: >-
+      While signed out, Code0 surfaces a clear authentication error without crashing; after signing back into the CLI,
+      Code0 resumes normal operation without needing an extension reinstall.
+    remarks: Check whether Code0 requires a "Reload Window" after CLI re-login and note it in Remarks.
+    evidence_ref: evidence/03_functional/TC-REC-002_S05_cli-reauth-recovery_YYYYMMDD_01.png
+
+  # --- USA: Usability ---
+  - id: TC-USA-001
+    scenario: File references in answers can be clicked
+    module: Usability
+    priority: Medium
+    regression: "No"
+    ak_ref: N/A
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active,
+      and an answer containing file/line references (such as TC-FUN-001 or TC-ACC-002) is visible in chat.
+    steps: |-
+      1. Locate a file path or file:line reference inside a CodeZero chat response (for example src/requests/sessions.py).
+      2. Hover over and click the file reference in the chat UI.
+      3. Observe whether VS Code opens that file in the editor at the referenced line.
+    question: "N/A (Click file reference in CodeZero chat response)"
+    expected: >-
+      If clickable file references are supported, clicking opens the exact file (and line if provided) in the VS Code editor.
+      If file references are plain text or open the wrong location, log it as a UX improvement or Feature Request (not a Defect
+      unless documented as clickable).
+    remarks: Per Section 5, do not log missing click-navigation as a Defect if unpromised; classify as UX or FR.
+    evidence_ref: evidence/03_functional/TC-USA-001_S03_clickable-file-links_YYYYMMDD_01.png
+
+  - id: TC-USA-002
+    scenario: Readability of responses
+    module: Usability
+    priority: Low
+    regression: "No"
+    ak_ref: N/A
+    preconditions: >-
+      At least 5 functional responses from Code0 are available to review in chat and evidence/responses/.
+    steps: |-
+      1. Review the formatting of 5 completed responses (e.g., TC-REP-001, TC-FIL-001, TC-FUN-001, TC-XFL-001, TC-DEP-001).
+      2. Score each response from 1 to 5 using the Test Plan Readability Rubric (structure/headings, fenced code blocks,
+         concise length, accurate symbol formatting, and clarity for a developer).
+      3. Record the scores and any formatting glitches in Actual Result and Remarks.
+    question: "N/A (Review 5 completed Code0 responses against Readability Rubric)"
+    expected: >-
+      Responses use readable Markdown (clear headings, bullet lists, properly closed code blocks, reasonable length)
+      and achieve an average rubric score >= 4/5 with no broken layout or overlapping UI text.
+    remarks: Minor formatting glitches should be logged as UX or Minor Defect only if reproducible.
+    evidence_ref: evidence/03_functional/TC-USA-002_S02_readability-review_YYYYMMDD_01.png
+
+  # --- REL: Reliability ---
+  - id: TC-REL-001
+    scenario: Ten consecutive questions in one session
+    module: Reliability
+    priority: Medium
+    regression: "No"
+    ak_ref: N/A
+    preconditions: >-
+      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active, stopwatch ready.
+    steps: |-
+      1. Open a fresh CodeZero chat session.
+      2. Ask 10 focused consecutive questions about different requests modules (for example: api.py, sessions.py,
+         adapters.py, models.py, auth.py, cookies.py, exceptions.py, hooks.py, structures.py, utils.py), waiting for
+         each answer to finish before sending the next.
+      3. Time every response with a stopwatch from pressing Send until the answer finishes.
+      4. Watch VS Code responsiveness and inspect the CodeZero Output channel afterward.
+    question: "10 consecutive module questions (api, sessions, adapters, models, auth, cookies, exceptions, hooks, structures, utils)"
+    expected: >-
+      All 10 consecutive questions complete without errors, UI freezes, memory hangs, or extension crashes;
+      all 10 response times are recorded in Actual Result / Remarks.
+    remarks: "Record all 10 response times in seconds (e.g., Q1 = Xs, Q2 = Ys, ...)."
+    evidence_ref: evidence/03_functional/TC-REL-001_S03_ten-consecutive-queries_YYYYMMDD_01.png
