@@ -5,7 +5,7 @@ This repository contains the test plan, test cases, ground-truth oracle, bug-tra
 - **Product Under Test:** [CodeZero AI IDE (`frigga.code0`)](https://marketplace.visualstudio.com/items?itemName=frigga.code0)
 - **Test Data (Input Repository):** [`psf/requests`](https://github.com/psf/requests) (ground-truth snapshot at commit `76dfda3dbbe33933fa68700320ad889a3b97aa6a`, tag `v2.34.2-31-g76dfda3d`)
 - **Assessment Repository:** [`Snehatk/frigga`](https://github.com/Snehatk/frigga)
-- **Execution Status:** Preparation complete (`0/44` test cases executed; awaiting Code0 installation, agent CLI setup, `requests` fork creation, and Frigga login)
+- **Execution Status:** Ready for manual execution (`Code0 v2.3.4` installed; `0/44` test cases executed; awaiting free provider/CLI setup, `Snehatk/requests` fork checkout, and Frigga login)
 - **Author:** shradha (GitHub: `Snehatk`)
 - **Date:** `2026-12-17`
 

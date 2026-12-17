@@ -20,35 +20,34 @@ Follow this guide in order across **3–4 working sessions** to run all 44 tests
 - [x] Install script dependencies (`openpyxl==3.1.5`, `pyyaml==6.0.2`) under Python 3.13 (`py -3.13 -m pip install -r scripts/requirements.txt`).
 - [x] Record available machine versions in [`docs/Environment_Setup.md`](Environment_Setup.md) (still enter `Code0`, `Agent CLI`, `Network Type`, `Fork URL`, and `Commit SHA` once installed/created).
 
-## Step 2: Fork and Clone `psf/requests`
+## Step 2: Fork and Clone `https://github.com/Snehatk/requests`
 
-- [ ] On GitHub, fork `https://github.com/psf/requests` to your own GitHub account. (Code0 only indexes repositories connected to your Frigga organisation, and you must never point test actions at upstream.)
-- [ ] Clone your personal fork locally (either into `target-repo/requests` or another local folder).
-- [ ] Check your fork's commit SHA (`git rev-parse HEAD`) and compare it with [`ground-truth/README.md`](../ground-truth/README.md) (`76dfda3dbbe33933fa68700320ad889a3b97aa6a`).
+- [ ] Confirm your fork `https://github.com/Snehatk/requests` exists on GitHub (on `2026-12-17`, `git ls-remote https://github.com/Snehatk/requests.git` returned `Repository not found`, meaning it is either not created yet or private). Fork `https://github.com/psf/requests` to `Snehatk/requests` if not created yet.
+- [ ] Clone your personal fork locally into a separate folder (for example `C:\Users\<you>\repos\requests` — CodeZero v2.3.4 indexes **local Git checkouts on disk** and does not clone from GitHub itself). Never point CodeZero at upstream `psf/requests`.
+- [ ] Check your fork clone's commit SHA (`git rev-parse HEAD`) and compare it with [`ground-truth/README.md`](../ground-truth/README.md) (`76dfda3dbbe33933fa68700320ad889a3b97aa6a`).
 - [ ] If your fork's commit SHA differs, rebuild the ground-truth index before starting tests:
   ```bash
-  python scripts/build_ground_truth.py --repo <path-to-my-fork-clone>
+  py -3.13 scripts/build_ground_truth.py --repo <path-to-my-fork-clone>
   ```
 
-## Step 3: Agent CLI Check & Setup (`TC-CFG-002` First)
+## Step 3: Verify Code0 v2.3.4 (`TC-INS-001` to `TC-INS-003`) & Missing-CLI Fallback (`TC-CFG-002` First)
 
-- [ ] **Run `TC-CFG-002` before installing any agent CLI** (or with no CLI on `PATH`) after installing Code0 in Step 4, if possible, to observe the documented fallback behaviour when no CLI is available.
-- [ ] Install and sign in to **one** supported coding-agent CLI (`claude`, `codex`, `copilot`, or `cursor-agent`) following its official install page. Check pricing/quota rules first.
-- [ ] Run `<cli> --version` in a fresh terminal and record it in [`docs/Environment_Setup.md`](Environment_Setup.md).
+- [ ] Code0 v2.3.4 (`frigga.code0`) is already installed in VS Code. Open VS Code, check the Extensions view, run `CodeZero: Check for Updates`, and open `View -> Output -> CodeZero` to execute **`TC-INS-001`**, **`TC-INS-002`**, and **`TC-INS-003`**. Save screenshots in `evidence/01_installation/`.
+- [ ] **Run `TC-CFG-002` right now while no agent CLI is installed** to verify that repo/Git views work and CodeZero clearly reports missing CLIs.
 
-## Step 4: Install Code0 (`TC-INS-001` to `TC-INS-003`)
+## Step 4: Choose a Free Provider (`OpenRouter` or `GitHub Copilot CLI`)
 
-- [ ] Open VS Code (`Ctrl+Shift+X`), search for `frigga.code0`, and run **`TC-INS-001`**, **`TC-INS-002`**, and **`TC-INS-003`**.
-- [ ] Save screenshots into `evidence/01_installation/` following `evidence/README.md`.
-- [ ] Record the exact Code0 version and update `Actual Result` and `Status` in `test-management/Test_Cases.xlsx`.
+- [ ] **Zero-install free option:** Run `CodeZero: Connect OpenRouter` (or open CodeZero **Settings**) to connect a free OpenRouter account (`Auto (free)` models, no card required).
+- [ ] **Free CLI option (needed for CLI detection/re-auth tests `TC-CFG-001` and `TC-REC-002`):** After running `TC-CFG-002`, install GitHub Copilot CLI via `npm install -g @github/copilot`, run `copilot --version`, sign in with `copilot login` (GitHub Copilot Free), and record the version in [`docs/Environment_Setup.md`](Environment_Setup.md).
 
-## Step 5: Onboarding & Agent Detection (`TC-ONB-001` to `TC-ONB-005`, `TC-CFG-001`)
+## Step 5: Frigga Sign-In, Onboarding & Indexing (`TC-ONB-001` to `TC-ONB-005`, `TC-CFG-001`)
 
-- [ ] Run **`TC-ONB-001`** (sign in + email OTP) and **`TC-ONB-002`** (invalid OTP test).
-- [ ] Run **`TC-ONB-003`** (select your Frigga organisation and your personal fork of `requests`).
-- [ ] Run **`TC-ONB-004`** with a stopwatch to record how many seconds repository indexing takes.
-- [ ] Run **`TC-ONB-005`** (`Developer: Reload Window` persistence) and **`TC-CFG-001`** (agent detected in chat header).
-- [ ] Save all screenshots into `evidence/02_onboarding/` (redact email, OTP, tokens, and org ID!).
+- [ ] Open the CodeZero icon in the VS Code Activity Bar and run `CodeZero: Sign In` (**`TC-ONB-001`**). Enter your email, complete the OTP verification yourself, and select your Frigga organisation.
+- [ ] Test invalid OTP handling (**`TC-ONB-002`**).
+- [ ] Open the **Files** view in CodeZero, click **`+`** (*Code Zero: Add a Repository to Your Team's Graph*), and add your local checkout of `Snehatk/requests` (**`TC-ONB-003`**).
+- [ ] Time repository indexing with a stopwatch (**`TC-ONB-004`**) and verify completion via `Code Zero: Show Indexing Status` and `View -> Output -> CodeZero`.
+- [ ] Run **`TC-ONB-005`** (`Developer: Reload Window` persistence) and **`TC-CFG-001`** (chat response using your selected free provider/CLI).
+- [ ] Save all screenshots into `evidence/02_onboarding/` (redact email, OTP, tokens, org ID, and personal paths!).
 
 ## Step 6: Functional Testing (`REP` -> `FIL` -> `FUN` -> `XFL` -> `DEP` -> `FUP` -> `ACC` -> `CON`)
 

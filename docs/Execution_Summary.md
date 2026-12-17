@@ -11,9 +11,9 @@
 ## 2. Environment Snapshot
 
 - **OS & VS Code Version:** `Microsoft Windows 11 Home Single Language (10.0.26300) / VS Code 1.139.1`
-- **Code0 Extension Version(s):** `<<FILL: version(s) recorded during testing>>`
-- **Agent CLI & Version:** `<<FILL: CLI name and version>>`
-- **Test Repository & Commit SHA:** `<<FILL: personal fork URL and SHA>>`
+- **Code0 Extension Version(s):** `2.3.4 (build 52)`
+- **Agent CLI & Version:** `<<FILL: CLI name and version (or OpenRouter free tier)>>`
+- **Test Repository & Commit SHA:** `https://github.com/Snehatk/requests at <<FILL: SHA>>`
 
 ## 3. Overall Totals
 

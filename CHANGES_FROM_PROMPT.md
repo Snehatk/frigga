@@ -22,12 +22,15 @@ This file records every difference found between statements in the prompt and th
   - It checks `"text" in content_type` (line 586) and `"application/json" in content_type` (line 589).
   - If the `content-type` header is missing, or if it matches neither `"charset"`, `"text"`, nor `"application/json"`, the function returns `None`.
 
-## 4. Marketplace Listing Verification (`2026-12-16`)
+## 4. Extension Manifest Verification (`frigga.code0@2.3.4`, checked `2026-12-17`)
 
-- **Prompt note:** Listed four supported CLIs (`claude`, `codex`, `copilot`, `cursor-agent`) and Marketplace details from version ~1.1.9.
-- **Verified reality (`2026-12-16` web check on `frigga.code0`):**
-  - The Marketplace listing (`CodeZero AI IDE` by Frigga Cloud Labs, `frigga.code0`) still describes local repository indexing into a cross-repo graph, local-only file handling, Visual Git client, plan-gated execution, and integration with Claude Code, OpenAI Codex, GitHub Copilot CLI, and Cursor.
-  - The current Marketplace overview also notes support for connecting an OpenRouter account (including free models) or custom API keys as a chat option. This is noted in `docs/Environment_Setup.md` alongside the four CLIs, and the exact extension version will be recorded in `<<FILL: ...>>` once installed on the test machine.
+- **Prompt note:** Listed Marketplace details from ~v1.1.9 and four supported CLIs (`claude`, `codex`, `copilot`, `cursor-agent`).
+- **Verified reality (installed `frigga.code0-2.3.4/package.json` and `README.md`):**
+  - Installed version is **`2.3.4`** (build `52`, built `2026-12-16`, publisher `Frigga Labs`).
+  - Supports **OpenRouter free models** out of the box (`CodeZero: Connect OpenRouter`, `code0.openrouter.showPaidModels` defaults to `false`) with no card or CLI installation required, in addition to the four coding-agent CLIs (`claude`, `codex`, `copilot` >= 1.0.113, `cursor-agent`) configurable via `code0.providerPaths`.
+  - CodeZero indexes **local Git checkouts on disk** (added via `+` / `Code Zero: Add a Repository to Your Team's Graph`); it does not clone or pull from GitHub itself.
+  - Exposes views (`Files`, `Settings`, `Session Usage`), commands (`CodeZero: Chat`, `Graph`, `Functions`, `Git Tree`, `Tasks`, `Sign In`/`Sign Out`, `Check for Updates`, OpenRouter commands), and four chat modes (`Normal`, `Auto`, `Planned`, `Coffee`).
+  - Exact version details are recorded in `docs/Environment_Setup.md`.
 
 ## 5. Test Case Count in Section 5
 

@@ -2,9 +2,9 @@
 
 - **Author:** shradha (GitHub: `Snehatk`)
 - **Assessment Date:** `<<FILL: YYYY-MM-DD (after execution completes)>>`
-- **Product Under Test:** CodeZero AI IDE (`frigga.code0`) by Frigga Cloud Labs
+- **Product Under Test:** CodeZero AI IDE (`frigga.code0` v2.3.4) by Frigga Cloud Labs
 - **Assessment Repository:** `https://github.com/Snehatk/frigga.git`
-- **Test Repository:** Personal fork of `psf/requests` (`<<FILL: fork URL>>`) at commit `<<FILL: SHA>>`
+- **Test Repository:** Personal fork of `psf/requests` (`https://github.com/Snehatk/requests`) at commit `<<FILL: SHA>>`
 
 ---
 
@@ -24,8 +24,8 @@ The objective of this evaluation is to test the **Code0 VS Code extension** (`fr
 ## 4. Environment
 
 - **OS & VS Code:** `Microsoft Windows 11 Home Single Language (10.0.26300) / VS Code 1.139.1`
-- **Code0 Version:** `<<FILL: frigga.code0 version after installation>>`
-- **Agent CLI & Version:** `<<FILL: CLI and version after installation>>`
+- **Code0 Version:** `2.3.4 (build 52)`
+- **Agent CLI & Version:** `<<FILL: CLI and version (or OpenRouter free tier)>>`
 - **Python / Git / Node:** `Python 3.13.2 (and 3.12.6) / Git 2.46.0.windows.1 / Node.js v22.14.0`
 
 Full details are documented in [`Environment_Setup.md`](Environment_Setup.md).

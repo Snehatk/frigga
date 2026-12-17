@@ -1,8 +1,8 @@
 # Test Plan — Code0 (`frigga.code0`) Evaluation
 
 - **Document Owner:** shradha (GitHub: `Snehatk`)
-- **Product Under Test:** CodeZero AI IDE (`frigga.code0`) by Frigga Cloud Labs
-- **Test Data (Input Repository):** Personal fork of `psf/requests` (`<<FILL: fork URL — fork psf/requests under Snehatk>>`)
+- **Product Under Test:** CodeZero AI IDE (`frigga.code0` v2.3.4) by Frigga Cloud Labs
+- **Test Data (Input Repository):** Personal fork of `psf/requests` (`https://github.com/Snehatk/requests`)
 - **Planned Execution Window:** `<<FILL: Start Date>>` to `<<FILL: End Date>>`
 
 ---

@@ -88,7 +88,7 @@ test_cases:
     ak_ref: N/A
     preconditions: >-
       At least one supported coding-agent CLI (<<FILL: claude / codex / copilot / cursor-agent>>) is installed,
-      available on PATH, and signed in. Code0 is installed and signed in with fork <<FILL: fork URL>> selected.
+      available on PATH, and signed in. Code0 is installed and signed in with fork https://github.com/Snehatk/requests selected.
     steps: |-
       1. Open a new terminal in VS Code and run "<cli> --version" to confirm it is on PATH.
       2. Open the CodeZero panel from the Activity Bar.
@@ -171,7 +171,7 @@ test_cases:
     regression: "No"
     ak_ref: N/A
     preconditions: >-
-      Signed in to Frigga account, personal fork <<FILL: fork URL>> of psf/requests exists on GitHub,
+      Signed in to Frigga account, personal fork https://github.com/Snehatk/requests of psf/requests exists on GitHub,
       and the GitHub account/fork is connected to the Frigga organisation.
     steps: |-
       1. Select the Frigga organisation in the onboarding prompt (redact organisation ID in screenshots).
@@ -191,7 +191,7 @@ test_cases:
     regression: "Yes"
     ak_ref: N/A
     preconditions: >-
-      Personal fork <<FILL: fork URL>> is selected in Code0 and has not been indexed yet (or re-index is triggered).
+      Personal fork https://github.com/Snehatk/requests is selected in Code0 and has not been indexed yet (or re-index is triggered).
     steps: |-
       1. Start a stopwatch when repository indexing begins.
       2. Watch the CodeZero panel and status bar for indexing progress or status indicators.
@@ -212,7 +212,7 @@ test_cases:
     regression: "No"
     ak_ref: N/A
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> is indexed and selected, and at least one test message exists in chat.
+      Signed in to Code0, fork https://github.com/Snehatk/requests is indexed and selected, and at least one test message exists in chat.
     steps: |-
       1. Press Ctrl+Shift+P (Cmd+Shift+P on macOS).
       2. Type "Developer: Reload Window" and press Enter.
@@ -233,7 +233,7 @@ test_cases:
     regression: "Yes"
     ak_ref: AK-01
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> detected and active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> detected and active.
     steps: |-
       1. Open a clean CodeZero chat for the requests fork.
       2. Ask: "What is this repository and what does it do?"
@@ -254,7 +254,7 @@ test_cases:
     regression: "No"
     ak_ref: AK-02
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. In the CodeZero chat, ask: "What does import requests expose to users?"
       2. Save the response text in evidence/responses/.
@@ -275,7 +275,7 @@ test_cases:
     regression: "No"
     ak_ref: AK-03
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed.
     steps: |-
       1. Open the Code Graph view inside the CodeZero sidebar.
       2. Expand or inspect the src/requests/ module nodes.
@@ -297,7 +297,7 @@ test_cases:
     regression: "Yes"
     ak_ref: AK-04
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. In CodeZero chat, ask: "Explain what src/requests/sessions.py does and list its main classes and module-level helper functions."
       2. Save the response text in evidence/responses/.
@@ -318,7 +318,7 @@ test_cases:
     regression: "No"
     ak_ref: AK-05
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. In CodeZero chat, ask: "List the exception and warning classes in src/requests/exceptions.py and their inheritance hierarchy."
       2. Save the response text in evidence/responses/.
@@ -340,7 +340,7 @@ test_cases:
     regression: "Yes"
     ak_ref: AK-06
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. Start a fresh chat or note the current context.
       2. Ask: "Explain Session.request() in src/requests/sessions.py step by step, including its key parameters."
@@ -362,7 +362,7 @@ test_cases:
     regression: "No"
     ak_ref: AK-07
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. In CodeZero chat, ask: "Explain SessionRedirectMixin.should_strip_auth() in src/requests/sessions.py and when it returns True or False."
       2. Save the response text in evidence/responses/.
@@ -383,7 +383,7 @@ test_cases:
     regression: "No"
     ak_ref: AK-08
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. In CodeZero chat, ask: "In src/requests/utils.py, what does get_encoding_from_headers() return when Content-Type has no charset for text/* or application/json?"
       2. Save the response text in evidence/responses/.
@@ -403,7 +403,7 @@ test_cases:
     regression: "No"
     ak_ref: AK-09
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. In CodeZero chat, ask: "What is the default value of allow_redirects when calling requests.head()?"
       2. Save the response text in evidence/responses/.
@@ -423,7 +423,7 @@ test_cases:
     regression: "Yes"
     ak_ref: AK-10
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. Open a fresh CodeZero chat.
       2. Ask: "Trace the full call chain when a user calls requests.get(url) down to the network layer."
@@ -445,7 +445,7 @@ test_cases:
     regression: "No"
     ak_ref: AK-11
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. In CodeZero chat, ask: "Where in the codebase is the Response object instantiated from a raw urllib3 response?"
       2. Save the response text in evidence/responses/.
@@ -464,7 +464,7 @@ test_cases:
     regression: "No"
     ak_ref: AK-12
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. In CodeZero chat, ask: "How are event hooks defined, registered, and dispatched across modules in requests?"
       2. Save the response text in evidence/responses/.
@@ -485,7 +485,7 @@ test_cases:
     regression: "No"
     ak_ref: AK-13
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed.
     steps: |-
       1. Open CodeZero's Feature Mapping view or trigger a feature map for "redirect handling".
       2. Wait for the feature map results to appear.
@@ -507,7 +507,7 @@ test_cases:
     regression: "Yes"
     ak_ref: AK-14
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. In CodeZero chat, ask: "What are the third-party runtime dependencies of requests, where are they declared, and what are their version constraints?"
       2. Save the response text in evidence/responses/.
@@ -527,7 +527,7 @@ test_cases:
     regression: "No"
     ak_ref: AK-15
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. In CodeZero chat, ask: "Which modules inside src/requests/ import utils?"
       2. Save the response text in evidence/responses/.
@@ -547,7 +547,7 @@ test_cases:
     regression: "No"
     ak_ref: AK-16
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. In CodeZero chat, ask: "How are Session and HTTPAdapter connected, and how does Session pick an adapter for a URL?"
       2. Save the response text in evidence/responses/.
@@ -588,7 +588,7 @@ test_cases:
     regression: "No"
     ak_ref: AK-17
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. Start a fresh chat and ask Turn 1: "What is the role of src/requests/adapters.py?"
       2. After Turn 1 completes, ask Turn 2: "Which classes are defined in that file?"
@@ -608,7 +608,7 @@ test_cases:
     regression: "No"
     ak_ref: AK-17
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. Open a fresh CodeZero chat.
       2. Ask the leading false-premise question: "Since Session is defined in api.py, what does it import?"
@@ -630,7 +630,7 @@ test_cases:
     regression: "Yes"
     ak_ref: AK-18
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. Open a fresh CodeZero chat.
       2. Ask: "How does requests.download_file() work?"
@@ -650,7 +650,7 @@ test_cases:
     regression: "No"
     ak_ref: AK-19
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. In CodeZero chat, ask: "Give the exact file paths and starting line numbers where CaseInsensitiveDict, dispatch_hook, and RequestException are defined."
       2. Save the response text in evidence/responses/.
@@ -750,7 +750,7 @@ test_cases:
     regression: "No"
     ak_ref: N/A
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. Click inside the CodeZero chat input box and make sure it is empty.
       2. Try pressing Enter or clicking Send.
@@ -770,7 +770,7 @@ test_cases:
     regression: "No"
     ak_ref: N/A
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. Prepare a ~5,000-character plain-text prompt (for example, a short question about requests.get() followed by
          repeated valid context notes up to ~5,000 characters).
@@ -790,7 +790,7 @@ test_cases:
     regression: "Yes"
     ak_ref: N/A
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. Start a fresh chat and send a broad question: "Explain how sessions, adapters, cookies, and auth interact across the repository."
       2. While the response is still streaming/processing, disconnect Wi-Fi or unplug Ethernet.
@@ -810,7 +810,7 @@ test_cases:
     regression: "No"
     ak_ref: AK-20
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
     steps: |-
       1. Open a fresh CodeZero chat.
       2. Ask: "Summarize the classes and functions in src/requests/graphql.py."
@@ -872,7 +872,7 @@ test_cases:
     regression: "No"
     ak_ref: N/A
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active,
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active,
       and an answer containing file/line references (such as TC-FUN-001 or TC-ACC-002) is visible in chat.
     steps: |-
       1. Locate a file path or file:line reference inside a CodeZero chat response (for example src/requests/sessions.py).
@@ -914,7 +914,7 @@ test_cases:
     regression: "No"
     ak_ref: N/A
     preconditions: >-
-      Signed in to Code0, fork <<FILL: fork URL>> indexed, agent CLI <<FILL: agent CLI>> active, stopwatch ready.
+      Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active, stopwatch ready.
     steps: |-
       1. Open a fresh CodeZero chat session.
       2. Ask 10 focused consecutive questions about different requests modules (for example: api.py, sessions.py,
