@@ -1,5 +1,7 @@
 # Retesting and Regression Testing
 
+- **Current Status:** `0` retests and `0` regression runs executed yet (baseline prepared on `2026-12-17` against Code0 `v2.3.4`).
+
 ## 1. Plain Definitions
 
 - **Retesting:** Re-running the exact steps of a previously failed test case or reported issue to check whether the problem still happens.
@@ -11,8 +13,8 @@ I will run a regression pass (using Run IDs formatted as `RUN-YYYYMMDD-NN`) when
 
 - Code0 extension updates to a new version (or `CodeZero: Check for Updates` installs an update)
 - VS Code updates to a new version
-- The configured coding-agent CLI changes or updates
-- The test repository fork is re-indexed in Code0
+- The configured coding-agent CLI or OpenRouter setup changes
+- The `Snehatk/requests` fork checkout is re-indexed in Code0
 - A previously reported fix is released by Frigga
 
 > **Honest Note on External Testing:** As an external assessment candidate, I may not receive patched builds for bugs I report during the evaluation window. If no new build arrives before submission, retesting confirms whether the issue is still reproducible on a later day, and its status in `Bug_Reports.xlsx` is recorded honestly as `Cannot Retest – No New Build` or `Still Reproducible`.
@@ -24,7 +26,7 @@ These 12 test cases are flagged `Regression = Yes` in `test-management/Test_Case
 | # | Test Case ID | Module | Focus |
 | --- | --- | --- | --- |
 | 1 | `TC-INS-001` | Installation | Marketplace installation and Activity Bar icon |
-| 2 | `TC-CFG-001` | Configuration and agent setup | Agent CLI detection and basic chat response |
+| 2 | `TC-CFG-001` | Configuration and agent setup | Provider/CLI detection and basic chat response |
 | 3 | `TC-ONB-004` | Onboarding and authentication | Repository indexing completion |
 | 4 | `TC-REP-001` | Repository understanding | High-level summary accuracy |
 | 5 | `TC-FIL-001` | File investigation | `sessions.py` classes and helpers |
@@ -42,10 +44,10 @@ Save retest screenshots inside `evidence/06_retesting/` (remember to blur/redact
 
 | Issue ID | Original Date | Retest Date | Code0 Version | Result | Evidence Path |
 | --- | --- | --- | --- | --- | --- |
-| `<<FILL: BUG-001 or N/A if no defects>>` | `<<FILL: YYYY-MM-DD>>` | `<<FILL: YYYY-MM-DD>>` | `<<FILL: version>>` | `<<FILL: Fixed – Verified / Still Reproducible / Cannot Retest – No New Build>>` | `<<FILL: evidence/06_retesting/...>>` |
+| _(No issues logged yet)_ | - | - | `2.3.4` | Pending live testing | `evidence/06_retesting/` |
 
 ## 5. Regression Run Log
 
 | Run ID | Date | Trigger | Code0 Version | TCs Run | Pass / Fail / Blocked | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| `<<FILL: RUN-YYYYMMDD-01>>` | `<<FILL: YYYY-MM-DD>>` | `<<FILL: e.g., Day 2 re-check / Code0 update>>` | `<<FILL: version>>` | `<<FILL: 12>>` | `<<FILL: P / F / B>>` | `<<FILL: short summary>>` |
+| _(Pending first execution)_ | - | Initial baseline after execution | `2.3.4` | `0 / 12` | `0 / 0 / 0` | Baseline prepared `2026-12-17` |

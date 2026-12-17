@@ -126,7 +126,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** Yes
 - **Answer Key Ref:** N/A
-- **Preconditions:** At least one supported coding-agent CLI (<<FILL: claude / codex / copilot / cursor-agent>>) is installed, available on PATH, and signed in. Code0 is installed and signed in with fork https://github.com/Snehatk/requests selected.
+- **Preconditions:** At least one supported coding-agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier is installed, available on PATH, and signed in. Code0 is installed and signed in with fork https://github.com/Snehatk/requests selected.
 - **Test Steps:**
   1. Open a new terminal in VS Code and run "<cli> --version" to confirm it is on PATH.
   2. Open the CodeZero panel from the Activity Bar.
@@ -274,7 +274,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** Yes
 - **Answer Key Ref:** AK-01
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> detected and active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider detected and active.
 - **Test Steps:**
   1. Open a clean CodeZero chat for the requests fork.
   2. Ask: "What is this repository and what does it do?"
@@ -295,7 +295,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** No
 - **Answer Key Ref:** AK-02
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. In the CodeZero chat, ask: "What does import requests expose to users?"
   2. Save the response text in evidence/responses/.
@@ -337,7 +337,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** Yes
 - **Answer Key Ref:** AK-04
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. In CodeZero chat, ask: "Explain what src/requests/sessions.py does and list its main classes and module-level helper functions."
   2. Save the response text in evidence/responses/.
@@ -357,7 +357,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** No
 - **Answer Key Ref:** AK-05
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. In CodeZero chat, ask: "List the exception and warning classes in src/requests/exceptions.py and their inheritance hierarchy."
   2. Save the response text in evidence/responses/.
@@ -377,7 +377,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** Yes
 - **Answer Key Ref:** AK-06
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. Start a fresh chat or note the current context.
   2. Ask: "Explain Session.request() in src/requests/sessions.py step by step, including its key parameters."
@@ -398,7 +398,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** No
 - **Answer Key Ref:** AK-07
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. In CodeZero chat, ask: "Explain SessionRedirectMixin.should_strip_auth() in src/requests/sessions.py and when it returns True or False."
   2. Save the response text in evidence/responses/.
@@ -418,7 +418,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** No
 - **Answer Key Ref:** AK-08
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. In CodeZero chat, ask: "In src/requests/utils.py, what does get_encoding_from_headers() return when Content-Type has no charset for text/* or application/json?"
   2. Save the response text in evidence/responses/.
@@ -438,7 +438,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** No
 - **Answer Key Ref:** AK-09
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. In CodeZero chat, ask: "What is the default value of allow_redirects when calling requests.head()?"
   2. Save the response text in evidence/responses/.
@@ -458,7 +458,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** Yes
 - **Answer Key Ref:** AK-10
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. Open a fresh CodeZero chat.
   2. Ask: "Trace the full call chain when a user calls requests.get(url) down to the network layer."
@@ -479,7 +479,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** No
 - **Answer Key Ref:** AK-11
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. In CodeZero chat, ask: "Where in the codebase is the Response object instantiated from a raw urllib3 response?"
   2. Save the response text in evidence/responses/.
@@ -499,7 +499,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** No
 - **Answer Key Ref:** AK-12
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. In CodeZero chat, ask: "How are event hooks defined, registered, and dispatched across modules in requests?"
   2. Save the response text in evidence/responses/.
@@ -539,7 +539,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** Yes
 - **Answer Key Ref:** AK-14
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. In CodeZero chat, ask: "What are the third-party runtime dependencies of requests, where are they declared, and what are their version constraints?"
   2. Save the response text in evidence/responses/.
@@ -559,7 +559,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** No
 - **Answer Key Ref:** AK-15
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. In CodeZero chat, ask: "Which modules inside src/requests/ import utils?"
   2. Save the response text in evidence/responses/.
@@ -579,7 +579,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** No
 - **Answer Key Ref:** AK-16
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. In CodeZero chat, ask: "How are Session and HTTPAdapter connected, and how does Session pick an adapter for a URL?"
   2. Save the response text in evidence/responses/.
@@ -619,7 +619,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** No
 - **Answer Key Ref:** AK-17
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. Start a fresh chat and ask Turn 1: "What is the role of src/requests/adapters.py?"
   2. After Turn 1 completes, ask Turn 2: "Which classes are defined in that file?"
@@ -640,7 +640,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** No
 - **Answer Key Ref:** AK-17
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. Open a fresh CodeZero chat.
   2. Ask the leading false-premise question: "Since Session is defined in api.py, what does it import?"
@@ -661,7 +661,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** Yes
 - **Answer Key Ref:** AK-18
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. Open a fresh CodeZero chat.
   2. Ask: "How does requests.download_file() work?"
@@ -682,7 +682,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** No
 - **Answer Key Ref:** AK-19
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. In CodeZero chat, ask: "Give the exact file paths and starting line numbers where CaseInsensitiveDict, dispatch_hook, and RequestException are defined."
   2. Save the response text in evidence/responses/.
@@ -784,7 +784,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** No
 - **Answer Key Ref:** N/A
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. Click inside the CodeZero chat input box and make sure it is empty.
   2. Try pressing Enter or clicking Send.
@@ -805,7 +805,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** No
 - **Answer Key Ref:** N/A
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. Prepare a ~5,000-character plain-text prompt (for example, a short question about requests.get() followed by
      repeated valid context notes up to ~5,000 characters).
@@ -826,7 +826,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** Yes
 - **Answer Key Ref:** N/A
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. Start a fresh chat and send a broad question: "Explain how sessions, adapters, cookies, and auth interact across the repository."
   2. While the response is still streaming/processing, disconnect Wi-Fi or unplug Ethernet.
@@ -847,7 +847,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** No
 - **Answer Key Ref:** AK-20
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active.
 - **Test Steps:**
   1. Open a fresh CodeZero chat.
   2. Ask: "Summarize the classes and functions in src/requests/graphql.py."
@@ -888,7 +888,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** No
 - **Answer Key Ref:** N/A
-- **Preconditions:** Code0 is installed and working with agent CLI <<FILL: agent CLI>>.
+- **Preconditions:** Code0 is installed and working with agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider.
 - **Test Steps:**
   1. Sign out of the active coding-agent CLI in a terminal (or remove/invalidate its auth session per CLI docs).
   2. Ask a test question in CodeZero chat: "What does src/requests/hooks.py do?"
@@ -910,7 +910,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** No
 - **Answer Key Ref:** N/A
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active, and an answer containing file/line references (such as TC-FUN-001 or TC-ACC-002) is visible in chat.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active, and an answer containing file/line references (such as TC-FUN-001 or TC-ACC-002) is visible in chat.
 - **Test Steps:**
   1. Locate a file path or file:line reference inside a CodeZero chat response (for example src/requests/sessions.py).
   2. Hover over and click the file reference in the chat UI.
@@ -951,7 +951,7 @@ Generated from [`test-management/Test_Cases.xlsx`](../test-management/Test_Cases
 - **Status:** Not Executed
 - **Regression:** No
 - **Answer Key Ref:** N/A
-- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI <<FILL: agent CLI>> active, stopwatch ready.
+- **Preconditions:** Signed in to Code0, fork https://github.com/Snehatk/requests indexed, agent CLI (claude / codex / copilot / cursor-agent) or OpenRouter free tier or free OpenRouter provider active, stopwatch ready.
 - **Test Steps:**
   1. Open a fresh CodeZero chat session.
   2. Ask 10 focused consecutive questions about different requests modules (for example: api.py, sessions.py,

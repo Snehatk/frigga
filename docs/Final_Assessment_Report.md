@@ -1,112 +1,143 @@
 # Final QA Assessment Report — Code0 (`frigga.code0`)
 
 - **Author:** shradha (GitHub: `Snehatk`)
-- **Assessment Date:** `<<FILL: YYYY-MM-DD (after execution completes)>>`
-- **Product Under Test:** CodeZero AI IDE (`frigga.code0` v2.3.4) by Frigga Cloud Labs
-- **Assessment Repository:** `https://github.com/Snehatk/frigga.git`
-- **Test Repository:** Personal fork of `psf/requests` (`https://github.com/Snehatk/requests`) at commit `<<FILL: SHA>>`
+- **Report Date:** `2026-12-17`
+- **Product Under Test:** CodeZero AI IDE (`frigga.code0` v2.3.4, build `52`) by Frigga Cloud Labs
+- **Assessment Repository:** `https://github.com/Snehatk/frigga`
+- **Test Repository (Input Data):** `psf/requests` (fork target: `https://github.com/Snehatk/requests`; ground-truth baseline at commit `76dfda3dbbe33933fa68700320ad889a3b97aa6a`, tag `v2.34.2-31-g76dfda3d`)
 
 ---
 
-## 1. Executive Summary
+## 1. Project Overview
 
-`<<FILL: After completing execution, summarize total tests run, pass rate, key strengths, confirmed defects vs UX findings, and overall readiness impression in 4-6 plain sentences using "I".>>`
+This project is a structured QA assessment of **Code0 (CodeZero AI IDE)**, a VS Code extension published by Frigga Cloud Labs. Instead of evaluating the sample codebase (`psf/requests`), the project uses `requests` strictly as known, verifiable input data to test Code0's installation, onboarding, repository indexing, code explanation, cross-file tracing, dependency analysis, error handling, usability, and reliability.
 
-## 2. Testing Scope
+As of `2026-12-17`, all test engineering preparation, ground-truth oracle generation, workbook automation, validation checks, and demonstration materials are complete. Live interactive execution stands at **`0 / 44`** (`44 Not Executed`) and **`0` confirmed bugs** because Frigga OTP onboarding, fork creation, and provider authentication require interactive user steps.
 
-The objective of this evaluation is to test the **Code0 VS Code extension** (`frigga.code0`) across installation, onboarding, repository indexing, code investigation, cross-file analysis, dependency mapping, follow-up handling, accuracy, consistency, error recovery, usability, and reliability. `psf/requests` serves strictly as known input data so every Code0 response can be checked against verified source code. Code-changing features (`Plans & Tasks` execution, `Auto Mode`, `Coffee Mode`, and Git write actions) stay out of scope.
+---
 
-## 3. Product and Test Repository
+## 2. Testing Objectives
 
-- **Product Under Test:** CodeZero AI IDE (`frigga.code0`), an AI engineering workspace in VS Code that connects to supported coding-agent CLIs (`claude`, `codex`, `copilot`, `cursor-agent`) and indexes repositories locally.
-- **Test Data:** `psf/requests` (ground-truth snapshot at commit `76dfda3dbbe33933fa68700320ad889a3b97aa6a`, tag `v2.34.2-31-g76dfda3d`).
+- Verify Code0 (`frigga.code0` v2.3.4) installation, update checks, and diagnostic logging (`View -> Output -> CodeZero`).
+- Evaluate onboarding, email OTP validation, missing-CLI fallback behaviour, and local repository indexing.
+- Measure factual accuracy and hallucination resistance against a mechanically built source oracle (`ground-truth/`).
+- Test multi-turn follow-ups, false-premise resistance, and 3-run consistency.
+- Check error handling (empty input, ~5,000-character input, missing files, mid-stream network loss) and recovery.
+- Assess usability and 10-prompt sequential reliability.
 
-## 4. Environment
+---
 
-- **OS & VS Code:** `Microsoft Windows 11 Home Single Language (10.0.26300) / VS Code 1.139.1`
-- **Code0 Version:** `2.3.4 (build 52)`
-- **Agent CLI & Version:** `<<FILL: CLI and version (or OpenRouter free tier)>>`
-- **Python / Git / Node:** `Python 3.13.2 (and 3.12.6) / Git 2.46.0.windows.1 / Node.js v22.14.0`
+## 3. Testing Environment
 
-Full details are documented in [`Environment_Setup.md`](Environment_Setup.md).
+Verified on the test workstation (`2026-12-17`):
 
-## 5. Test Design and Approach
+| Component | Verified Value |
+| --- | --- |
+| **Operating System** | Microsoft Windows 11 Home Single Language (`Version 10.0.26300, Build 26300`) |
+| **VS Code** | `1.139.1` (commit `04c0d99f4fb0d8afe6ce4f0c58e31e183ac3e4b1`, `x64`) |
+| **Code0 Extension** | `frigga.code0` v`2.3.4` (build `52`, enabled in VS Code) |
+| **Node.js** | `v22.14.0` (satisfies Copilot CLI `20.19+` / `22.12+` requirement) |
+| **Git & Python** | Git `2.46.0.windows.1`; Python `3.13.2` (`openpyxl==3.1.5`, `pyyaml==6.0.2`) and `3.12.6` |
+| **Supported Free Providers** | OpenRouter free tier (built-in, zero CLI) or GitHub Copilot CLI (`@github/copilot`, not installed yet) |
+| **Test Data Fork** | `https://github.com/Snehatk/requests` (baseline oracle at `76dfda3dbbe33933fa68700320ad889a3b97aa6a`) |
 
-I designed 44 structured test cases across 15 modules (`Test_Cases.xlsx`), paired with an AST-generated static oracle (`ground-truth/symbol_index.md`, `import_graph.md`) and 20 verified `file:line` answer-key entries (`answer_key.md`). To handle AI non-determinism fairly, I evaluate key facts rather than exact phrasing and apply a 2-of-3 reproduction rule before classifying any inaccurate answer as a Defect.
+Full setup instructions are in [`Environment_Setup.md`](Environment_Setup.md).
 
-## 6. Coverage
+---
 
-Coverage across all 15 modules and all 15 assignment requirements is tracked in [`test-management/Scenario_Coverage.xlsx`](../test-management/Scenario_Coverage.xlsx) (`Coverage_Matrix` and `Assignment_Traceability` sheets).
+## 4. Test Strategy
 
-- **Total Planned Test Cases:** `44`
-- **Execution Coverage:** `<<FILL: Executed / 44 (%)>>`
+- **Test Design:** `44` manual test cases in [`Test_Cases.xlsx`](../test-management/Test_Cases.xlsx) mapped 1:1 to scenarios and assignment requirements in [`Scenario_Coverage.xlsx`](../test-management/Scenario_Coverage.xlsx).
+- **Static Oracle Verification:** Built [`symbol_index.md`](../ground-truth/symbol_index.md) and [`import_graph.md`](../ground-truth/import_graph.md) using Python's `ast` module (`scripts/build_ground_truth.py`), paired with 20 source-verified entries in [`answer_key.md`](../ground-truth/answer_key.md).
+- **AI Non-Determinism Handling:** Responses are graded on key technical facts rather than exact prose. An inaccurate answer becomes a confirmed Defect (`BUG-NNN`) only after source verification and reproduction in **>= 2 out of 3** runs.
+- **Safety Boundaries:** Code-changing features (`Plans & Tasks` execution, `Auto Mode`, `Coffee Mode`, and Git write operations) stay out of scope; upstream `psf/requests` is never targeted.
 
-## 7. Actual Execution Results Summary
+---
 
-- **Current Status:** `0 / 44` executed (`44 Not Executed` — awaiting manual Code0 testing).
-- `<<FILL: Paste final totals from Execution_Summary.md after running sync_coverage.py (Passed, Failed, Blocked, Not Executed, Pass Rate %).>>`
+## 5. Test Case Distribution
 
-## 8. Key Findings (Kept Separate by Type)
+`44` test cases span `15` functional and quality modules (`12` flagged `Regression = Yes`):
 
-### Confirmed Defects (`BUG-NNN`)
-- `<<FILL: List real confirmed defects with repro counts, or state "None found" if zero defects occurred.>>`
+| Module | Code | Test Cases | Regression Flagged |
+| --- | --- | --- | --- |
+| Installation | `INS` | 3 | `TC-INS-001` |
+| Configuration and agent setup | `CFG` | 2 | `TC-CFG-001` |
+| Onboarding and authentication | `ONB` | 5 | `TC-ONB-004` |
+| Repository understanding | `REP` | 3 | `TC-REP-001` |
+| File investigation | `FIL` | 2 | `TC-FIL-001` |
+| Function investigation | `FUN` | 4 | `TC-FUN-001` |
+| Cross-file and module investigation | `XFL` | 4 | `TC-XFL-001` |
+| Dependency and relationship analysis | `DEP` | 3 | `TC-DEP-001` |
+| Follow-up questions | `FUP` | 3 | `TC-FUP-001` |
+| Response accuracy | `ACC` | 2 | `TC-ACC-001` |
+| Response consistency | `CON` | 4 | `TC-CON-001` |
+| Error handling | `ERR` | 4 | `TC-ERR-003` |
+| Recovery | `REC` | 2 | - |
+| Usability | `USA` | 2 | - |
+| Reliability | `REL` | 1 | - |
+| **Total** | **15** | **44** | **12** |
 
-### Usability Observations (`UX-NNN`)
-- `<<FILL: List real UX friction points observed, or "None logged".>>`
+---
 
-### Feature Requests (`FR-NNN`)
-- `<<FILL: List unpromised capabilities noted during testing, or "None logged".>>`
+## 6. Execution Status
 
-### Non-Reproducible Observations (`OBS-NNN`)
-- `<<FILL: List 1/3 one-off observations honestly, or "None logged".>>`
+| Category | Count | Notes |
+| --- | --- | --- |
+| **Passed** | `0` | No live Code0 tests run yet |
+| **Failed** | `0` | No live Code0 failures observed |
+| **Blocked** | `0` | None marked blocked in tracker yet |
+| **Not Executed** | `44` | Genuine unexecuted baseline preserved in `Test_Cases.xlsx` |
+| **Simulated Demo Scenarios** | `5` (separate file) | Strictly isolated in [`docs/demo/SIMULATED_DEMO_DATASET.md`](demo/SIMULATED_DEMO_DATASET.md) and watermarked `[SIMULATED]` |
 
-## 9. Accuracy and Consistency Findings
+Details and future sync instructions are in [`Execution_Summary.md`](Execution_Summary.md).
 
-`<<FILL: Summarize accuracy ratings from Test_Cases.xlsx (Accurate / Partially Accurate / Inaccurate / Hallucinated) and 3-run consistency outcomes (TC-CON-001 to 004).>>`
+---
 
-## 10. Error Handling and Recovery Findings
+## 7. Defect Management
 
-`<<FILL: Summarize how Code0 handled empty input, ~5,000-character input, missing files (graphql.py), mid-stream network loss, and CLI sign-out recovery.>>`
+- **Confirmed Defects (`BUG-NNN`):** `0` (real `Issue_Log` in [`Bug_Reports.xlsx`](../test-management/Bug_Reports.xlsx) is empty).
+- **Usability Improvements (`UX-NNN`) / Feature Requests (`FR-NNN`) / Observations (`OBS-NNN`):** `0` logged so far.
+- **Triage Standard:** Defined in [`docs/bug_reports/README.md`](bug_reports/README.md), supported by [`BUG_REPORT_TEMPLATE.md`](bug_reports/BUG_REPORT_TEMPLATE.md) and [`EXAMPLE_BUG_REPORT.md`](bug_reports/EXAMPLE_BUG_REPORT.md) (`EXAMPLE – NOT A REAL BUG`).
+- **Automated Validation:** `py -3.13 scripts/validate_project.py` enforces dropdown values, evidence naming rules, `Fail -> Issue ID` linkage, and zero broken links.
 
-## 11. Regression Results
+---
 
-`<<FILL: Summarize retests performed and the 12-case regression run from Regression_Testing.md (including whether a newer Code0 build was available).>>`
+## 8. Regression Strategy
 
-## 12. Usage Examples Summary
+The `12`-case regression suite (Section 5) is defined in [`Regression_Testing.md`](Regression_Testing.md) and is triggered by any Code0 update, VS Code update, provider/CLI change, or repository re-index. Because external candidates may not receive patched builds during the assessment window, retesting honestly distinguishes `Fixed – Verified`, `Still Reproducible`, and `Cannot Retest – No New Build`.
 
-Five verified examples (`TC-XFL-001`, `TC-FUN-002`, `TC-DEP-002`, `TC-FUP-003`, `TC-ACC-001`) are documented in [`Code0_Usage_Reflection.md`](Code0_Usage_Reflection.md). `<<FILL: One-sentence takeaway from those 5 examples.>>`
+---
 
-## 13. Evidence
+## 9. Limitations
 
-- Evidence folders are organized under [`evidence/`](../evidence/README.md) (`01_installation/` through `07_recordings/`, `responses/`, `logs/`).
-- `<<FILL: Summarize total screenshots, recordings, response logs, and Output log excerpts captured during execution (all redacted before publishing).>>`
+1. **Interactive Execution Not Run:** Frigga account login, email OTP verification, and interactive VS Code UI/chat execution require human interaction and could not be automated safely.
+2. **Fork & Provider Setup Pending:** `https://github.com/Snehatk/requests` was not publicly reachable (`Repository not found`) as of `2026-12-17`, and no coding-agent CLI (`claude`, `codex`, `copilot`, `cursor-agent`) or OpenRouter session is configured yet.
+3. **Evidence Files Pending:** All 9 evidence subfolders are structured and documented, but live screenshots, recordings, response logs, and Output logs remain to be captured during execution.
+4. **Scope Exclusions:** Code-writing modes (`Auto`, `Coffee`, `Plans & Tasks` execution, Git write actions) remain out of scope for safety.
 
-## 14. Limitations of My Testing
+---
 
-- Code-changing features (Plans & Tasks execution, Auto Mode, Coffee Mode, and Git write operations) were intentionally kept out of scope for safety.
-- `<<FILL: Note any single-agent limitation (for example if TC-CON-004 was Blocked), network constraints, or lack of fixed build for retesting.>>`
+## 10. Conclusion and Future Improvements
 
-## 15. Recommendations to Frigga
+### Conclusion
 
-1. `<<FILL: Actionable, evidence-backed recommendation 1>>`
-2. `<<FILL: Actionable, evidence-backed recommendation 2>>`
-3. `<<FILL: Actionable, evidence-backed recommendation 3>>`
+This QA assessment establishes a reproducible, oracle-backed testing framework for Code0 (`frigga.code0` v2.3.4) with 44 verified test cases, automated Excel/Markdown synchronization, strict anti-hallucination and triage rules, and ready-to-present demonstration materials. Every execution metric is reported honestly at `0 / 44` without fabricated screenshots, responses, or bugs.
 
-## 16. Appendix — Links to All Deliverables
+### Future Improvements
 
-- [Project README](../README.md)
-- [Prompt Deviations (`CHANGES_FROM_PROMPT.md`)](../CHANGES_FROM_PROMPT.md)
-- [Environment Setup](Environment_Setup.md)
-- [Test Plan](Test_Plan.md)
-- [Execution Guide](Execution_Guide.md)
-- [Test Question Bank](Test_Question_Bank.md)
-- [Test Cases (Markdown)](Test_Cases.md)
-- [Test Cases (Excel)](../test-management/Test_Cases.xlsx)
-- [Bug Reports (Excel)](../test-management/Bug_Reports.xlsx)
-- [Scenario Coverage (Excel)](../test-management/Scenario_Coverage.xlsx)
-- [Bug Reporting Guide & Templates](bug_reports/README.md)
-- [Ground Truth Oracle](../ground-truth/README.md)
-- [Execution Summary](Execution_Summary.md)
-- [Regression Testing](Regression_Testing.md)
-- [Code0 Usage Reflection](Code0_Usage_Reflection.md)
-- [Evidence Folder Guide](../evidence/README.md)
+1. Execute Sessions 1–4 using [`Execution_Guide.md`](Execution_Guide.md) (starting with `TC-CFG-002` before connecting OpenRouter free tier or installing `@github/copilot`), capture redacted screenshots, and run `sync_coverage.py`.
+2. Expand the question bank with a second multi-repository project (for example `pallets/flask`) to evaluate Code0's cross-repository graph features.
+3. Add a lightweight VS Code test runner or response-comparison helper to diff `evidence/responses/` automatically against `ground-truth/answer_key.md`.
+
+---
+
+## Appendix — Deliverables Index
+
+- [Project README](../README.md) | [Prompt Deviations](../CHANGES_FROM_PROMPT.md)
+- [Environment Setup](Environment_Setup.md) | [Test Plan](Test_Plan.md) | [Execution Guide](Execution_Guide.md)
+- [Demo Walkthrough Script](demo/DEMO_WALKTHROUGH_SCRIPT.md) | [Simulated Demo Dataset](demo/SIMULATED_DEMO_DATASET.md)
+- [Test Question Bank](Test_Question_Bank.md) | [Test Cases (Markdown)](Test_Cases.md)
+- [Test Cases (Excel)](../test-management/Test_Cases.xlsx) | [Scenario Coverage (Excel)](../test-management/Scenario_Coverage.xlsx) | [Bug Reports (Excel)](../test-management/Bug_Reports.xlsx)
+- [Bug Reporting Guide](bug_reports/README.md) | [Ground Truth Oracle](../ground-truth/README.md)
+- [Execution Summary](Execution_Summary.md) | [Regression Testing](Regression_Testing.md) | [Code0 Usage Reflection](Code0_Usage_Reflection.md)
+- [Evidence Guide](../evidence/README.md)
